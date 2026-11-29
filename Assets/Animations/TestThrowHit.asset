@@ -267,7 +267,7 @@ MonoBehaviour:
       sizeY: 500
     isAirThrow: 0
     setOpponentPositionOnThrow: {x: 1035, y: 0}
-    setAnimOnMiss: 27
+    setAnimOnMiss: 28
     setAnimFrameOnMiss: 4
     collisionBox:
       posX: 100

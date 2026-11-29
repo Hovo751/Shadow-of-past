@@ -50,6 +50,9 @@ MonoBehaviour:
   - name: GetHitDown
     data: {fileID: 11400000, guid: 1d282613c2a1ceb4ba501981f213c9d6, type: 2}
     nextAnim: 0
+  - name: GetHitCrouch
+    data: {fileID: 11400000, guid: 5585e09887ac21a82b37f39307c51f6c, type: 2}
+    nextAnim: 0
   - name: GetHitAir
     data: {fileID: 11400000, guid: 34dc61dc314aa6445a058ba240c04c30, type: 2}
     nextAnim: 0
@@ -94,7 +97,7 @@ MonoBehaviour:
     nextAnim: 0
   - name: Idle
     data: {fileID: 11400000, guid: 4e45c33ed32639642943c19e2d26791e, type: 2}
-    nextAnim: 26
+    nextAnim: 27
   - name: ThrowMiss
     data: {fileID: 11400000, guid: ec0006c47d57d9a45b37edf529b76020, type: 2}
     nextAnim: 0
@@ -107,6 +110,15 @@ MonoBehaviour:
     nextAnim: 0
   - name: DragonPunch
     data: {fileID: 11400000, guid: 4d9e9363cdd22cf4d84e5cb30be394dc, type: 2}
+    nextAnim: 0
+  - name: RushLight
+    data: {fileID: 11400000, guid: 208c1d11ea805765cb22272f29dc019d, type: 2}
+    nextAnim: 0
+  - name: RushMedium
+    data: {fileID: 11400000, guid: 457501f01c9da8a9abafd7bde9a72b85, type: 2}
+    nextAnim: 0
+  - name: RushHeavy
+    data: {fileID: 11400000, guid: 208c1d11ea805765cb22272f29dc019d, type: 2}
     nextAnim: 0
   blockHightBox:
     posX: 577

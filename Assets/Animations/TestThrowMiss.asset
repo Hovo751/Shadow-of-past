@@ -851,11 +851,7 @@ MonoBehaviour:
       posY: 3643
       sizeX: 817
       sizeY: 431
-    hitbox:
-    - posX: 360
-      posY: 3230
-      sizeX: 1067
-      sizeY: 1000
+    hitbox: []
     hitboxLand: 1
     hitboxPush: 0
     hitboxPushAirVertical: 797

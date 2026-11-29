@@ -17,22 +17,31 @@ public static class Animations
     public const int DashBackward = 9;
     public const int GetHitUp = 10;
     public const int GetHitDown = 11;
-    public const int GetHitAir = 12;
-    public const int KnockdownRec = 13;
-    public const int BlockHigh = 14;
-    public const int BlockLow = 15;
-    public const int Light = 16;
-    public const int Medium = 17;
-    public const int Heavy = 18;
-    public const int LightCrouch = 19;
-    public const int MediumCrouch = 20;
-    public const int HeavyCrouch = 21;
-    public const int JumpLight = 22;
-    public const int JumpMedium = 23;
-    public const int JumpHeavy = 24;
-    public const int ThrowHit = 25;
-    public const int InfiniteHitstun = 26;
-    public const int ThrowMiss = 27;
+    public const int GetHitCrouch = 12;
+    public const int GetHitAir = 13;
+    public const int KnockdownRec = 14;
+    public const int BlockHigh = 15;
+    public const int BlockLow = 16;
+    public const int Light = 17;
+    public const int Medium = 18;
+    public const int Heavy = 19;
+    public const int LightCrouch = 20;
+    public const int MediumCrouch = 21;
+    public const int HeavyCrouch = 22;
+    public const int JumpLight = 23;
+    public const int JumpMedium = 24;
+    public const int JumpHeavy = 25;
+    public const int ThrowHit = 26;
+    public const int InfiniteHitstun = 27;
+    public const int ThrowMiss = 28;
+}
+public enum Motion
+{
+	None,
+	QuarterCircleForward,
+	QuarterCircleBackward,
+	ZMotionForward,
+	ZMotionBackward
 }
 public class Simulation : MonoBehaviour
 {
@@ -261,26 +270,51 @@ public class Simulation : MonoBehaviour
         return false;
     }
 
-    private bool SearchForMotion(MovementInput[] movementInputs, int[] targetInputs)
-    {
-        int framesPast = 0, i = 0, progress = 0;
+	private Motion GetMotion(MovementInput[] movementInputs) 
+	{
+		int holdTime = 0; 
+		int[,] motions = {
+			{6, 2, 3},
+			{4, 2, 1},
+			{2, 3, 6},
+			{2, 1, 4}
+		};
+		int[] lengths = { 3, 3, 3, 3};
+		int[] progress = { 0, 0, 0, 0 }; 
+		for (int i = 0; i < movementInputs.Length; i++) 
+		{
+			if (holdTime >= MotionInputBuffer) break;
+			holdTime += movementInputs[i].holdTime;
+			for (int j = 0; j < motions.GetLength(0); j++)
+			{
+				if (movementInputs[i].input == motions[j, lengths[j] - progress[j] - 1]) 
+				{
+					progress[j]++;
+				}
+			}
+			for (int j = 0; j < motions.GetLength(0); j++) 
+			{
+				if (progress[j] >= lengths[j]) 
+				{
+                    switch(j)
+					{
+					    case 0:
+						    return Motion.ZMotionForward;
+					    case 1:
+						    return Motion.ZMotionBackward;
+					    case 2:
+						    return Motion.QuarterCircleForward;
+					    case 3:
+						    return Motion.QuarterCircleBackward;
+					    default:
+						    return Motion.None;
+					}
+				}
+			}
+		}
+		return Motion.None;
+	}
 
-        for (int j = 0; j < targetInputs.Length / 2; j++)
-        {
-            targetInputs[j] = targetInputs[targetInputs.Length - 1 - j];
-        }
-
-        while (framesPast < MotionInputBuffer && i < movementInputs.Length)
-        {
-            framesPast += movementInputs[i].holdTime;
-            if (movementInputs[i].input == targetInputs[progress])
-                progress++;
-            i++;
-            if (progress >= targetInputs.Length) return true;
-        }
-
-        return false;
-    }
     private PlayerChangebleStats CalculatePerPlayer(MovementAndButtonInput[] inputs, PlayerChangebleStats result, Character character, long currentFrame)
     {
         int movement = inputs[0].movement;
@@ -354,7 +388,7 @@ public class Simulation : MonoBehaviour
         if (result.PlayerAnimation != Animations.KnockdownRec || result.Health > 0)
             result.PlayerAnimationFrame++;
 
-        if (result.PlayerAnimation == Animations.GetHitUp || result.PlayerAnimation == Animations.GetHitDown || result.PlayerAnimation == Animations.GetHitAir ||
+        if (result.PlayerAnimation == Animations.GetHitUp || result.PlayerAnimation == Animations.GetHitCrouch || result.PlayerAnimation == Animations.GetHitDown || result.PlayerAnimation == Animations.GetHitAir ||
             result.PlayerAnimation == Animations.BlockHigh || result.PlayerAnimation == Animations.BlockLow)
         {
             if (result.PlayerAnimationFrame >= currentAnimation.frames.Length)
@@ -386,14 +420,30 @@ public class Simulation : MonoBehaviour
         }
 
         currentAnimation = GetAnimation(result.PlayerAnimation, character).data;
-        if (currentAnimation.frames.Length <= result.PlayerAnimationFrame && (result.PlayerAnimation != Animations.GetHitUp || result.PlayerAnimation != Animations.GetHitDown))
+        if (currentAnimation.frames.Length <= result.PlayerAnimationFrame)
         {
             PlayAnimation(ref result, character, result.PlayerNextAnimation, result.PlayerNextAnimationFrame);
         }
         if (character.name == "Boxer")
         {
-            int[] motionArray = { 6, 2, 3 };
-            if (SearchForMotion(movementBuffer, motionArray) && CanCancelInto(result, character, 100))
+            int[] quatForwrd = { 2, 6 };
+			if (GetMotion(movementBuffer) == Motion.QuarterCircleForward)
+            {
+                if (PressedButtonInInputBuffer(heavyButtonBuffer) && CanCancelInto(result, character, 105))
+                {
+                    PlayAnimation(ref result, character, 105);
+                }
+                if (PressedButtonInInputBuffer(mediumButtonBuffer) && CanCancelInto(result, character, 104))
+                {
+                    PlayAnimation(ref result, character, 104);
+                }
+                if (PressedButtonInInputBuffer(lightButtonBuffer) && CanCancelInto(result, character, 103))
+                {
+                    PlayAnimation(ref result, character, 103);
+                }
+            }
+            int[] dpForwrd = { 6, 2, 3 };
+            if (GetMotion(movementBuffer) == Motion.ZMotionForward)
             {
                 if (PressedButtonInInputBuffer(heavyButtonBuffer) && CanCancelInto(result, character, 102))
                 {
@@ -511,10 +561,10 @@ public class Simulation : MonoBehaviour
         result.PlayerVelocity.x += result.PlayerAcceleration.x;
         result.PlayerVelocity.y += result.PlayerAcceleration.y;
 
-        if (result.PlayerAnimation == Animations.GetHitUp || result.PlayerAnimation == Animations.GetHitDown ||
+        if (result.PlayerAnimation == Animations.GetHitUp || result.PlayerAnimation == Animations.GetHitCrouch || result.PlayerAnimation == Animations.GetHitDown ||
             result.PlayerAnimation == Animations.BlockHigh || result.PlayerAnimation == Animations.BlockLow)
         {
-            if (result.PlayerVelocity.x / direction > 0)
+            if (result.PlayerVelocity.x * direction > 0)
             {
                 result.PlayerVelocity.x = 0;
             }
@@ -818,6 +868,10 @@ public class Simulation : MonoBehaviour
                         if (didBlock == -1 && (isInAir(player2Data) || player1Frame.alwaysLaunch || player2Data.Health - player1Frame.hitboxDamage <= 0))
                         {
                             player2Gothit = Animations.GetHitAir;
+                        }
+                        if (didBlock == -1 && (player2Data.PlayerAnimation == Animations.Crouch || player2Data.PlayerAnimation == Animations.CrouchBlock))
+                        {
+                            player2Gothit = Animations.GetHitCrouch;
                         }
                         break;
                     }

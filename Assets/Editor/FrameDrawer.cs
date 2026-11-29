@@ -31,14 +31,18 @@ public class FrameDrawer : PropertyDrawer
 
             Draw(ref y, position, property, "addPosX");
             Draw(ref y, position, property, "addPosY");
-            Draw(ref y, position, property, "setVelocityHorizontal");
             Draw(ref y, position, property, "setVelocityHbool");
-            Draw(ref y, position, property, "setVelocityVertical");
+            if (property.FindPropertyRelative("setVelocityHbool").boolValue)
+                Draw(ref y, position, property, "setVelocityHorizontal");
             Draw(ref y, position, property, "setVelocityVbool");
-            Draw(ref y, position, property, "setAccelerationHorizontal");
+            if (property.FindPropertyRelative("setVelocityVbool").boolValue)
+                Draw(ref y, position, property, "setVelocityVertical");
             Draw(ref y, position, property, "setAccelerationHbool");
-            Draw(ref y, position, property, "setAccelerationVertical");
+            if (property.FindPropertyRelative("setAccelerationHbool").boolValue)
+                Draw(ref y, position, property, "setAccelerationHorizontal");
             Draw(ref y, position, property, "setAccelerationVbool");
+            if (property.FindPropertyRelative("setAccelerationVbool").boolValue)
+                Draw(ref y, position, property, "setAccelerationVertical");
             GUI.backgroundColor = new Color(0.0f, 0.0f, 1.0f, 0.5f);
             Draw(ref y, position, property, "hurtbox");
             GUI.backgroundColor = new Color(1.0f, 0.0f, 0.0f, 0.5f);
@@ -147,6 +151,18 @@ public class FrameDrawer : PropertyDrawer
             height -= EditorGUI.GetPropertyHeight(property.FindPropertyRelative("setAnimOnMiss"), true);
             height -= EditorGUI.GetPropertyHeight(property.FindPropertyRelative("setAnimFrameOnMiss"), true);
         }
+        
+        if (!property.FindPropertyRelative("setVelocityHbool").boolValue)
+            height -= EditorGUIUtility.standardVerticalSpacing + EditorGUIUtility.singleLineHeight;
+        
+        if (!property.FindPropertyRelative("setVelocityVbool").boolValue)
+            height -= EditorGUIUtility.standardVerticalSpacing + EditorGUIUtility.singleLineHeight;
+        
+        if (!property.FindPropertyRelative("setAccelerationHbool").boolValue)
+            height -= EditorGUIUtility.standardVerticalSpacing + EditorGUIUtility.singleLineHeight;
+        
+        if (!property.FindPropertyRelative("setAccelerationVbool").boolValue)
+            height -= EditorGUIUtility.standardVerticalSpacing + EditorGUIUtility.singleLineHeight;
 
         return height;
     }
