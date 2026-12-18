@@ -281,12 +281,14 @@ public class Simulation : MonoBehaviour
 		};
 		int[] lengths = { 3, 3, 3, 3};
 		int[] progress = { 0, 0, 0, 0 }; 
+		Motion mostPossible = Motion.None;
 		for (int i = 0; i < movementInputs.Length; i++) 
 		{
 			if (holdTime >= MotionInputBuffer) break;
 			holdTime += movementInputs[i].holdTime;
 			for (int j = 0; j < motions.GetLength(0); j++)
 			{
+				if (progress[j] == -1) continue;
 				if (movementInputs[i].input == motions[j, lengths[j] - progress[j] - 1]) 
 				{
 					progress[j]++;
@@ -299,20 +301,29 @@ public class Simulation : MonoBehaviour
                     switch(j)
 					{
 					    case 0:
-						    return Motion.ZMotionForward;
+						    mostPossible = Motion.ZMotionForward;
+							progress[j] = -1;
+							break;
 					    case 1:
-						    return Motion.ZMotionBackward;
+						    mostPossible = Motion.ZMotionBackward;
+							progress[j] = -1;
+							break;
 					    case 2:
-						    return Motion.QuarterCircleForward;
+						    mostPossible = Motion.QuarterCircleForward;
+							progress[j] = -1;
+							break;
 					    case 3:
-						    return Motion.QuarterCircleBackward;
+						    mostPossible = Motion.QuarterCircleBackward;
+							progress[j] = -1;
+							break;
 					    default:
-						    return Motion.None;
+						    mostPossible = Motion.None;
+							break;
 					}
 				}
 			}
 		}
-		return Motion.None;
+		return mostPossible;
 	}
 
     private PlayerChangebleStats CalculatePerPlayer(MovementAndButtonInput[] inputs, PlayerChangebleStats result, Character character, long currentFrame)
@@ -426,36 +437,39 @@ public class Simulation : MonoBehaviour
         }
         if (character.name == "Boxer")
         {
-            int[] quatForwrd = { 2, 6 };
+			if (GetMotion(movementBuffer) != Motion.None)
+				Debug.Log(GetMotion(movementBuffer));
+            int rushAnimationNumber = 106;
 			if (GetMotion(movementBuffer) == Motion.QuarterCircleForward)
             {
-                if (PressedButtonInInputBuffer(heavyButtonBuffer) && CanCancelInto(result, character, 105))
+                if (PressedButtonInInputBuffer(heavyButtonBuffer) && CanCancelInto(result, character, rushAnimationNumber + 2))
                 {
-                    PlayAnimation(ref result, character, 105);
+                    PlayAnimation(ref result, character, rushAnimationNumber + 2);
                 }
-                if (PressedButtonInInputBuffer(mediumButtonBuffer) && CanCancelInto(result, character, 104))
+                if (PressedButtonInInputBuffer(mediumButtonBuffer) && CanCancelInto(result, character, rushAnimationNumber + 1))
                 {
-                    PlayAnimation(ref result, character, 104);
+                    PlayAnimation(ref result, character, rushAnimationNumber + 1);
                 }
-                if (PressedButtonInInputBuffer(lightButtonBuffer) && CanCancelInto(result, character, 103))
+                if (PressedButtonInInputBuffer(lightButtonBuffer) && CanCancelInto(result, character, rushAnimationNumber))
                 {
-                    PlayAnimation(ref result, character, 103);
+                    PlayAnimation(ref result, character, rushAnimationNumber);
                 }
             }
             int[] dpForwrd = { 6, 2, 3 };
+            int dpAnimationNumber = 103;
             if (GetMotion(movementBuffer) == Motion.ZMotionForward)
             {
-                if (PressedButtonInInputBuffer(heavyButtonBuffer) && CanCancelInto(result, character, 102))
+                if (PressedButtonInInputBuffer(heavyButtonBuffer) && CanCancelInto(result, character, dpAnimationNumber + 2))
                 {
-                    PlayAnimation(ref result, character, 102);
+                    PlayAnimation(ref result, character, dpAnimationNumber + 2);
                 }
-                if (PressedButtonInInputBuffer(mediumButtonBuffer) && CanCancelInto(result, character, 101))
+                if (PressedButtonInInputBuffer(mediumButtonBuffer) && CanCancelInto(result, character, dpAnimationNumber + 1))
                 {
-                    PlayAnimation(ref result, character, 101);
+                    PlayAnimation(ref result, character, dpAnimationNumber + 1);
                 }
-                if (PressedButtonInInputBuffer(lightButtonBuffer) && CanCancelInto(result, character, 100))
+                if (PressedButtonInInputBuffer(lightButtonBuffer) && CanCancelInto(result, character, dpAnimationNumber))
                 {
-                    PlayAnimation(ref result, character, 100);
+                    PlayAnimation(ref result, character, dpAnimationNumber);
                 }
             }
         }
@@ -465,6 +479,13 @@ public class Simulation : MonoBehaviour
         }
         if (PressedButtonInInputBuffer(heavyButtonBuffer))
         {
+            if (character.name == "Boxer")
+            {
+                if (CanCancelInto(result, character, 101) && movement == 6)
+                    PlayAnimation(ref result, character, 101);
+                else if (CanCancelInto(result, character, 102) && movement == 3)
+                    PlayAnimation(ref result, character, 102);
+            }
             if (CanCancelInto(result, character, Animations.Heavy) && movement != 1 && movement != 2 && movement != 3)
                 PlayAnimation(ref result, character, Animations.Heavy);
             else if (CanCancelInto(result, character, Animations.HeavyCrouch) && (movement == 1 || movement == 2 || movement == 3))
@@ -483,6 +504,11 @@ public class Simulation : MonoBehaviour
         }
         if (PressedButtonInInputBuffer(lightButtonBuffer))
         {
+            if (character.name == "Boxer")
+            {
+                if (CanCancelInto(result, character, 100) && movement == 4)
+                    PlayAnimation(ref result, character, 100);
+            }
             if (CanCancelInto(result, character, Animations.Light) && movement != 1 && movement != 2 && movement != 3)
                 PlayAnimation(ref result, character, Animations.Light);
             else if (CanCancelInto(result, character, Animations.LightCrouch) && (movement == 1 || movement == 2 || movement == 3))

@@ -4762,7 +4762,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   juggleLimit: 2
   InputBufferSize: 5
-  MotionInputBuffer: 10
+  MotionInputBuffer: 15
   baseState:
     Player1Data:
       Health: 10000

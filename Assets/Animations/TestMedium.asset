@@ -273,7 +273,7 @@ MonoBehaviour:
     chipDamage: 0
     hitboxHitStun: 23
     hitStop: 3
-    hitStopOnBlock: 12
+    hitStopOnBlock: 4
     hitboxBlockStun: 17
     addJuggleScaling: 1
     canHitHighOrLow: 0
@@ -326,7 +326,7 @@ MonoBehaviour:
     chipDamage: 0
     hitboxHitStun: 23
     hitStop: 3
-    hitStopOnBlock: 12
+    hitStopOnBlock: 4
     hitboxBlockStun: 17
     addJuggleScaling: 1
     canHitHighOrLow: 0

@@ -102,6 +102,15 @@ MonoBehaviour:
     data: {fileID: 11400000, guid: ec0006c47d57d9a45b37edf529b76020, type: 2}
     nextAnim: 0
   specialAnimations:
+  - name: LightBack
+    data: {fileID: 11400000, guid: 4e7e105fea17e2ce7be5ee1ed32ff1dd, type: 2}
+    nextAnim: 0
+  - name: HeavyForward
+    data: {fileID: 11400000, guid: d1833b9d42e6ca99db5ada6e13a455af, type: 2}
+    nextAnim: 0
+  - name: HeavyCrouchForward
+    data: {fileID: 11400000, guid: 10b18aeab47a5e9b1a1ba791979c1d46, type: 2}
+    nextAnim: 0
   - name: DragonPunch
     data: {fileID: 11400000, guid: 9c4191980c4963045973e41892176f10, type: 2}
     nextAnim: 0

@@ -18,28 +18,34 @@ public class ComboCounter : MonoBehaviour
         if (player1 != null)
         {
             player1Combo = player1.changebleStats.Combo;
-            player1HealthText.text = player1.changebleStats.Health.ToString();
+            if (player1HealthText != null)
+                player1HealthText.text = player1.changebleStats.Health.ToString();
         }
         if (player2 != null)
         {
             player2Combo = player2.changebleStats.Combo;
-            player2HealthText.text = player2.changebleStats.Health.ToString();
+            if (player2HealthText != null)
+                player2HealthText.text = player2.changebleStats.Health.ToString();
         }
         if (player1Combo > 0)
         {
-            player1ComboText.text = player1Combo.ToString();
+            if (player1ComboText != null)
+                player1ComboText.text = player1Combo.ToString();
         }
         else
         {
-            player1ComboText.text = "";
+            if (player1ComboText != null)
+                player1ComboText.text = "";
         }
         if (player2Combo > 0)
         {
-            player2ComboText.text = player2Combo.ToString();
+            if (player2ComboText != null)
+                player2ComboText.text = player2Combo.ToString();
         }
         else
         {
-            player2ComboText.text = "";
+            if (player2ComboText != null)
+                player2ComboText.text = "";
         }
     }
 }

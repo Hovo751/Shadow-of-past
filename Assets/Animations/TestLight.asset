@@ -244,7 +244,7 @@ MonoBehaviour:
     chipDamage: 0
     hitboxHitStun: 15
     hitStop: 0
-    hitStopOnBlock: 12
+    hitStopOnBlock: 2
     hitboxBlockStun: 15
     addJuggleScaling: 1
     alwaysLaunch: 0
@@ -301,7 +301,7 @@ MonoBehaviour:
     chipDamage: 0
     hitboxHitStun: 15
     hitStop: 0
-    hitStopOnBlock: 12
+    hitStopOnBlock: 2
     hitboxBlockStun: 15
     addJuggleScaling: 1
     alwaysLaunch: 0
