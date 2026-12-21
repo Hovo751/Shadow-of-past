@@ -3001,7 +3001,7 @@ GameObject:
   - component: {fileID: 1236556368}
   - component: {fileID: 1236556373}
   - component: {fileID: 1236556370}
-  - component: {fileID: 1236556372}
+  - component: {fileID: 1236556374}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -3038,30 +3038,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   offsetX: 285
   offsetY: 0
---- !u!114 &1236556372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1236556367}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7424c1070fad4ba2a7a96b02fbeb4bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  port: 7777
-  NoDelay: 1
-  SendTimeout: 5000
-  ReceiveTimeout: 30000
-  serverMaxMessageSize: 16384
-  serverMaxReceivesPerTick: 10000
-  serverSendQueueLimitPerConnection: 10000
-  serverReceiveQueueLimitPerConnection: 10000
-  clientMaxMessageSize: 16384
-  clientMaxReceivesPerTick: 1000
-  clientSendQueueLimit: 10000
-  clientReceiveQueueLimit: 10000
 --- !u!114 &1236556373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3082,8 +3058,8 @@ MonoBehaviour:
   offlineScene: 
   onlineScene: 
   offlineSceneLoadDelay: 0
-  transport: {fileID: 1236556372}
-  networkAddress: localhost
+  transport: {fileID: 1236556374}
+  networkAddress: 87.241.141.150
   maxConnections: 110
   disconnectInactiveConnections: 0
   disconnectInactiveTimeout: 60
@@ -3110,6 +3086,30 @@ MonoBehaviour:
   bridge: {fileID: 1707366821}
   rooms: []
   playerList: []
+--- !u!114 &1236556374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1236556367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7424c1070fad4ba2a7a96b02fbeb4bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  port: 7777
+  NoDelay: 1
+  SendTimeout: 5000
+  ReceiveTimeout: 30000
+  serverMaxMessageSize: 16384
+  serverMaxReceivesPerTick: 10000
+  serverSendQueueLimitPerConnection: 10000
+  serverReceiveQueueLimitPerConnection: 10000
+  clientMaxMessageSize: 16384
+  clientMaxReceivesPerTick: 1000
+  clientSendQueueLimit: 10000
+  clientReceiveQueueLimit: 10000
 --- !u!1 &1259939211
 GameObject:
   m_ObjectHideFlags: 0
@@ -4454,6 +4454,7 @@ MonoBehaviour:
   t2: {fileID: 412629492}
   t3: {fileID: 937163511}
   player: {fileID: 0}
+  maxRec: 0
 --- !u!114 &1725724792 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4071262622471428003, guid: 893829c7e6cfd85408e600884d32ee35, type: 3}
@@ -4761,11 +4762,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   juggleLimit: 2
-  InputBufferSize: 5
+  InputBufferSize: 7
   MotionInputBuffer: 15
   baseState:
     Player1Data:
-      Health: 10000
+      Health: 100000
       PlayerPosition: {x: -5000, y: 0}
       PlayerVelocity: {x: 0, y: 0}
       PlayerAcceleration: {x: 0, y: 0}
@@ -4780,7 +4781,7 @@ MonoBehaviour:
       Combo: 0
       juggleScaling: 0
     Player2Data:
-      Health: 10000
+      Health: 100000
       PlayerPosition: {x: 5000, y: 0}
       PlayerVelocity: {x: 0, y: 0}
       PlayerAcceleration: {x: 0, y: 0}

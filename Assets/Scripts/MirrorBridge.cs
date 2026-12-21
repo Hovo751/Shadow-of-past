@@ -44,7 +44,9 @@ public class MirrorBridge : NetworkBehaviour
     public TextMeshProUGUI t2;
     public TextMeshProUGUI t3;
     public PlayerSync player;
-
+	private MovementAndButtonInput[] player1InputsArr = new MovementAndButtonInput[64];
+	private MovementAndButtonInput[] player2InputsArr = new MovementAndButtonInput[64];
+	public int maxRec = 0;
     private int GetOpponent()
     {
         if (playerNumber == 1) return 2;
@@ -209,14 +211,14 @@ public class MirrorBridge : NetworkBehaviour
             if (frame < currentFrame)
             {
                 MovementAndButtonInput input = GetPlayerInput();
-                if (playerNumber == 1) player1Inputs[currentFrame + 1] = input;
-                if (playerNumber == 2) player2Inputs[currentFrame + 1] = input;
-                if (playerNumber == 1 || playerNumber == 2)
-                    SendInput(input, currentFrame + 1, playerNumber);
+                if ((playerNumber == 1 || playerNumber == 2) && (input != GetPlayerInput(currentFrame + 3, playerNumber) || (currentFrame + 3) % 32 == 0))
+                    SendInput(input, currentFrame + 3, playerNumber);
+                if (playerNumber == 1) player1Inputs[currentFrame + 3] = input;
+                if (playerNumber == 2) player2Inputs[currentFrame + 3] = input;
                 while (frame < currentFrame)
                 {
-                    MovementAndButtonInput[] player1InputsArr = new MovementAndButtonInput[64];
-                    MovementAndButtonInput[] player2InputsArr = new MovementAndButtonInput[64];
+                    player1InputsArr = new MovementAndButtonInput[64];
+					player2InputsArr = new MovementAndButtonInput[64];
                     for (int i = 0; i < 64; i++)
                     {
                         player1InputsArr[i] = GetPlayerInput(frame - i, 1);
@@ -237,13 +239,14 @@ public class MirrorBridge : NetworkBehaviour
             if (currentFrame < serverFrameDelayed)
             {
                 MovementAndButtonInput input = GetPlayerInput();
-                if (playerNumber == 1) player1Inputs[currentFrame + 1] = input;
-                if (playerNumber == 2) player2Inputs[currentFrame + 1] = input;
-                SendInput(input, currentFrame + 1, playerNumber);
+                if ((playerNumber == 1 || playerNumber == 2) && (input != GetPlayerInput(currentFrame + 3, playerNumber) || (currentFrame + 3) % 32 == 0))
+                    SendInput(input, currentFrame + 3, playerNumber);
+                if (playerNumber == 1) player1Inputs[currentFrame + 3] = input;
+                if (playerNumber == 2) player2Inputs[currentFrame + 3] = input;
                 while (frame < currentFrame)
                 {
-                    MovementAndButtonInput[] player1InputsArr = new MovementAndButtonInput[64];
-                    MovementAndButtonInput[] player2InputsArr = new MovementAndButtonInput[64];
+                    player1InputsArr = new MovementAndButtonInput[64];
+					player2InputsArr = new MovementAndButtonInput[64];
                     for (int i = 0; i < 64; i++)
                     {
                         player1InputsArr[i] = GetPlayerInput(frame - i, 1);
@@ -274,7 +277,7 @@ public class MirrorBridge : NetworkBehaviour
         t2.text = currentFrame.ToString();
         t3.text = serverFrame.ToString();
     }
-    [ClientRpc]
+    [ClientRpc(channel = Channels.Unreliable)]
     void SendFrame(long _frame)
     {
         if (!isServer && _frame > serverFrame)
@@ -283,7 +286,7 @@ public class MirrorBridge : NetworkBehaviour
             timeAfterUpdate = 0;
         }
     }
-    [ClientRpc]
+    [ClientRpc(channel = Channels.Reliable)]
     void BroadcastInput(MovementAndButtonInput input, long inputFrame, int owner, long currentRoomId)
     {
         if (currentRoomId == roomId)
@@ -299,7 +302,7 @@ public class MirrorBridge : NetworkBehaviour
             }
         }
     }
-    [ClientRpc]
+    [ClientRpc(channel = Channels.Reliable)]
     void BroadcastIsReady(long currentRoomId, int owner)
     {
         if (currentRoomId == roomId && playerNumber != owner)
@@ -307,28 +310,28 @@ public class MirrorBridge : NetworkBehaviour
             otherPlayerStarted = started;
         }
     }
-    [ClientRpc]
+    [ClientRpc(channel = Channels.Reliable)]
     public void RefreshRooms(Room[] _rooms, ulong date)
     {
         if (refreshDate < date)
             rooms = new List<Room>(_rooms);
     }
-    [Command(requiresAuthority = false)]
+    [Command(requiresAuthority = false, channel = Channels.Reliable)]
     void SendInput(MovementAndButtonInput input, long inputFrame, int owner)
     {
         BroadcastInput(input, inputFrame, owner, roomId);
     }
-    [Command(requiresAuthority = false)]
+    [Command(requiresAuthority = false, channel = Channels.Reliable)]
     void IsReady(long currentRoomId, int owner)
     {
         BroadcastIsReady(currentRoomId, owner);
     }
-    [Command(requiresAuthority = false)]
+    [Command(requiresAuthority = false, channel = Channels.Reliable)]
     public void JoinRoom(long playerId, long roomId)
     {
         networkManager.JoinRoom(playerId, roomId);
     }
-    [Command(requiresAuthority = false)]
+    [Command(requiresAuthority = false, channel = Channels.Reliable)]
     public void CreateRoom(long playerId)
     {
         networkManager.CreateRoom(playerId);
