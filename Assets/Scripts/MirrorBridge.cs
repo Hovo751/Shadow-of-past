@@ -211,10 +211,10 @@ public class MirrorBridge : NetworkBehaviour
             if (frame < currentFrame)
             {
                 MovementAndButtonInput input = GetPlayerInput();
-                if ((playerNumber == 1 || playerNumber == 2) && (input != GetPlayerInput(currentFrame + 3, playerNumber) || (currentFrame + 3) % 32 == 0))
-                    SendInput(input, currentFrame + 3, playerNumber);
-                if (playerNumber == 1) player1Inputs[currentFrame + 3] = input;
-                if (playerNumber == 2) player2Inputs[currentFrame + 3] = input;
+                if ((playerNumber == 1 || playerNumber == 2) && (input != GetPlayerInput(currentFrame + 1, playerNumber) || (currentFrame + 1) % 32 == 0))
+                    SendInput(input, currentFrame + 1, playerNumber);
+                if (playerNumber == 1) player1Inputs[currentFrame + 1] = input;
+                if (playerNumber == 2) player2Inputs[currentFrame + 1] = input;
                 while (frame < currentFrame)
                 {
                     player1InputsArr = new MovementAndButtonInput[64];
@@ -239,10 +239,10 @@ public class MirrorBridge : NetworkBehaviour
             if (currentFrame < serverFrameDelayed)
             {
                 MovementAndButtonInput input = GetPlayerInput();
-                if ((playerNumber == 1 || playerNumber == 2) && (input != GetPlayerInput(currentFrame + 3, playerNumber) || (currentFrame + 3) % 32 == 0))
-                    SendInput(input, currentFrame + 3, playerNumber);
-                if (playerNumber == 1) player1Inputs[currentFrame + 3] = input;
-                if (playerNumber == 2) player2Inputs[currentFrame + 3] = input;
+                if ((playerNumber == 1 || playerNumber == 2) && (input != GetPlayerInput(currentFrame + 1, playerNumber) || (currentFrame + 1) % 32 == 0))
+                    SendInput(input, currentFrame + 1, playerNumber);
+                if (playerNumber == 1) player1Inputs[currentFrame + 1] = input;
+                if (playerNumber == 2) player2Inputs[currentFrame + 1] = input;
                 while (frame < currentFrame)
                 {
                     player1InputsArr = new MovementAndButtonInput[64];
